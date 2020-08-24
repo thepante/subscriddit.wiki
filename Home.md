@@ -29,4 +29,4 @@ It does use WebSocket to communicate the `client` with the `server`. But also ca
 Notifications are sent to all active WebSocket clients connected. Also, can be sent through IFTTT WebHooks (and get notified on Telegram, as an example).
 
 # Subscriddit API
-You can check how it does work [over here](/API) and implement it with your own ideas, why not, or even better: contributing to fix/improve it.
+You can check how it does work [over here](https://github.com/thepante/subscriddit/wiki/API) and implement it with your own ideas, why not, or even better: contributing to fix/improve it.
