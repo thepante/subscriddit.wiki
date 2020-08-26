@@ -1,5 +1,6 @@
 # What is Subscriddit?
 It's a little app that adds the functionality of subscribe to submissions on Reddit, so you get notified when new comments are posted on any of your subscribed threads.
+
 It's started as an extension for browsers, but that's mean that will work only when the browser is running on, and also that's mean the notifications would be show only on desktop (not through phone option).
 
 ## Actual system
@@ -24,9 +25,9 @@ It handles petitions from the `client`, those are:
  - Update server settings (timings, priorities, port number, notifications options, etc)
 
 ## Server connection
-It does use WebSocket to communicate the `client` with the `server`. But also can be through HTTP requests (REST), it has to be enabled (it's disabled by default).
+It does use WebSocket to communicate the `client` with the `server`. But also can work through HTTP, it has to be enabled (it's disabled by default).
 
-Notifications are sent to all active WebSocket clients connected. Also, can be sent through IFTTT WebHooks (and get notified on Telegram, as an example).
+Notifications are sent to all active WebSocket connected clients. Also, can be sent through IFTTT WebHooks (and get notified on Telegram, as an example).
 
 # Subscriddit API
-You can check how it does work [over here](https://github.com/thepante/subscriddit/wiki/API) and implement it with your own ideas, why not, or even better: contributing to fix/improve it.
+You can check how it does work [over here](https://github.com/thepante/subscriddit/wiki/API) and implement it with your own ideas, or why not?: contributing to fix/improve it.
