@@ -137,3 +137,45 @@ That means that the tab with id `7` it's the one asking the `background` to requ
 { status: true, origin: 7 }
 ```
 So now `background` knows that has to send the response from the server to the tab with id `7`.
+
+# HTTP server specific
+Instead of WebSocket you can interact with the server through plain HTTP requests. The information the `server` requires for adding a new subscription it's the same. The responses from the server are the same too. The difference is the protocol used.
+
+For adding a subscription it has to be sent using a `POST` method, but for the rest we use `GET` requests even for the `remove` one (I know, sounds *dirty* to remove something using GET but for simplicity I decided to keep it like that).
+
+So except for `add`, we use the `GET` method. For example to get a status: `GET /status/id`.
+
+### Make a new subscription
+To subscribe to a submission you have to send to the server its data under an `add` key:
+```http
+POST http://localhost:3000/
+Content-Type: application/json
+```
+With its body:
+```javascript
+{
+  add: {
+    id: String,
+    num_comments: Number,
+    sub: String,
+    title: String,
+    checked: Number
+  }
+}
+```
+
+### Remove a subscription
+```http
+GET http://localhost:3000/remove/gs5mmy
+```
+
+### Get status of a submission
+```http
+GET http://localhost:3000/status/gs5mmy
+```
+
+### Get subscriptions
+```http
+GET http://localhost:3000/subscriptions/1598570080
+
+```
