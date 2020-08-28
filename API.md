@@ -206,10 +206,9 @@ We can set up IFTTT to send it to a Telegram chat (as an example). With pre-form
 
 The notification would be sent in a string containing this structure:
 ```html
-<a href="permalink">title</a>
+<a href="link">title</a>
 <br>content<br>
-<code>---</code>
-<br>
+<code>---</code><br>
 <code>author</code>
 ```
 
@@ -219,7 +218,7 @@ This option cannot send all the data because of IFTTT limitations to get values,
 {
   value1: title,
   value2: content,
-  value3: permalink
+  value3: link
 }
 ```
 I hope to found a workaround about this. Because this way we are losing the `author` key. That's bad, we lose `client` side freedom to interpret that data.
