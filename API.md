@@ -179,3 +179,47 @@ GET http://localhost:3000/status/gs5mmy
 GET http://localhost:3000/subscriptions/1598570080
 
 ```
+
+# Handling notifications
+## Through WebSocket
+The notifications would be sent to all active connected WS clients. A notification object look like this:
+```javascript
+{
+  title: String,
+  author: String,
+  content: String,
+  link: String
+}
+```
+ - `title` - submission's title
+ - `author` - comment author username
+ - `content` - comment itself, its content as plain string
+ - `link` - permalink to that comment
+
+## Through IFTTT
+We can use IFTTT WebHooks to send the notification. The notification can be sent *pre-formated* or without format.
+ - pre-formated: (default) sends a string with HTML tags ready to render its content
+ - without format: sends each value to use as the `client` wants to
+
+### Pre-formated
+We can set up IFTTT to send it to a Telegram chat (as an example). With pre-formated option it will receive all the notification data (title, author, content, link).
+
+The notification would be sent in a string containing this structure:
+```html
+<a href="permalink">title</a>
+<br>content<br>
+<code>---</code>
+<br>
+<code>author</code>
+```
+
+### Without format
+This option cannot send all the data because of IFTTT limitations to get values, I don't know why it is like this, but it is... So it's limited to 3 values, which are:
+```javascript
+{
+  value1: title,
+  value2: content,
+  value3: permalink
+}
+```
+I hope to found a workaround about this. Because this way we are losing the `author` key. That's bad, we lose `client` side freedom to interpret that data.
